@@ -1,0 +1,20 @@
+# Secrets and local configuration — never commit
+.env
+**/.env
+**/device_secrets.py
+firmware/**/secrets.h
+firmware/**/build/
+
+# Local data: database, enrolled face crops, generated audio, pronunciations, logs
+data/
+app/data/
+**/*.sqlite3
+**/*.sqlite3-*
+
+# Python environments and generated files
+.venv/
+**/.venv/
+**/__pycache__/
+**/*.py[cod]
+**/.pytest_cache/
+**/*.egg-info/

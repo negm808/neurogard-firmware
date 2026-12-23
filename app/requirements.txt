@@ -1,0 +1,24 @@
+# Target: Python 3.11 (3.10-3.12 work; kokoro/KemeTone has no Python 3.13 build).
+# Install torch FIRST with the CUDA build for the RTX GPU (or the CPU build):
+#   pip install torch --index-url https://download.pytorch.org/whl/cu126
+numpy
+opencv-python              # InsightFace requires opencv-python; avoid conflicting cv2 distributions
+onnxruntime
+insightface
+sqlalchemy>=2.0
+apscheduler>=3.10
+python-dotenv
+pytest
+
+# Voice
+transformers>=4.56,<5   # HubertForCTC / Wav2Vec2Processor (STT); 4.57 verified with kokoro
+huggingface_hub
+soundfile                # audio decode/encode (WAV/FLAC/OGG/MP3)
+scipy                    # resampling
+kokoro>=0.9.4            # KemeTone runtime (pulls misaki + phonemizer-fork)
+sounddevice              # optional: microphone capture in scripts/voice_cli.py
+
+# Hardware link
+pyserial                 # Pico W over USB serial
+
+# Optional fallback TTS: piper-tts (needs a downloaded .onnx voice)

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The backend runs on the laptop in the home network over plain HTTP (no public domain, no TLS).
+     Cleartext is allowed so the phone can reach http://<laptop-LAN-IP>:8100. Do not expose the
+     backend to the internet. -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system"/>
+        </trust-anchors>
+    </base-config>
+</network-security-config>
